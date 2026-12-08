@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="1380" viewBox="0 0 880 1380" role="img" aria-label="pawamamama 的项目终端卡片">
+<title>pawamamama 的项目</title>
+<desc>自学写代码，爱给好用的开源工具补最后一块：插件、汉化、修 bug。</desc>
+<rect width="880" height="1380" rx="14" fill="#F7F8F2" stroke="#3A4A5C" stroke-width="2"/>
+<path d="M0 14a14 14 0 0 1 14-14h852a14 14 0 0 1 14 14v34H0z" fill="#DDEBD9"/>
+<circle cx="22" cy="24" r="5" fill="#C8323C"/><circle cx="39" cy="24" r="5" fill="#E0A33A"/><circle cx="56" cy="24" r="5" fill="#4E9E63"/>
+<text x="32" y="29" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" fill="#686F78">pawamamama@desk — ~/projects</text>
+<text x="848" y="29" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" fill="#686F78" text-anchor="end">11 项</text>
+<text x="32" y="82" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="14" font-weight="400" fill="#686F78" text-anchor="start" opacity="1">自学写代码，爱给好用的开源工具补最后一块：插件、汉化、修 bug。</text>
+<line x1="32" y1="115" x2="848" y2="115" stroke="#C9CFC4" stroke-dasharray="3 6" opacity=".7"/>
+<text x="32" y="132" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="start" opacity="1"># 主力维护</text>
+<text x="32" y="166" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="15" font-weight="700" fill="#2B2F36" text-anchor="start" opacity="1">neovim-cursor-for-jetbrains</text>
+<text x="848" y="166" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="end" opacity="1">Java</text>
+<text x="32" y="185" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="700" fill="#2B2F36" text-anchor="start" opacity="1">+460 个提交，1 个修复合入上游</text>
+<text x="32" y="203" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="start" opacity="1">给 JetBrains 系 IDE 加上 Neovide 那种拖尾光标。借了上游的动画引擎，其余重写：完整设置面板、3 个动画预设、自定义预设，支持</text>
+<text x="32" y="220" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="start" opacity="1">2024.2 到 2026.2+。</text>
+<text x="32" y="252" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="11" font-weight="400" fill="#2A4FBF" text-anchor="start" opacity="1">上游 yyyyolo7a79-sketch/neovim-cursor-for-jetbrains</text>
+<line x1="32" y1="269" x2="848" y2="269" stroke="#C9CFC4" stroke-dasharray="3 6" opacity=".7"/>
+<text x="32" y="286" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="start" opacity="1"># 自己写的</text>
+<text x="32" y="320" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="15" font-weight="700" fill="#2B2F36" text-anchor="start" opacity="1">dsh-webin</text>
+<text x="848" y="320" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="end" opacity="1">JavaScript</text>
+<text x="32" y="339" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="700" fill="#C8323C" text-anchor="start" opacity="1">已停更</text>
+<text x="32" y="357" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="start" opacity="1">非官方 DSH 插件：用 DSH 自带的 Chromium 去开 DeepSeek、Qwen 等网页版 AI，真登录、真打字、真发送，回复从网页自己的 SSE</text>
+<text x="32" y="374" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="start" opacity="1">流里截下来，还支持工具调用。</text>
+<text x="32" y="427" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="15" font-weight="700" fill="#2B2F36" text-anchor="start" opacity="1">newTank</text>
+<text x="848" y="427" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="end" opacity="1">Java</text>
+<text x="32" y="446" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="700" fill="#2B2F36" text-anchor="start" opacity="1">Java 8</text>
+<text x="32" y="464" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="start" opacity="1">第二次写坦克大战，这次把关卡、障碍物和动态效果都补全了。</text>
+<line x1="32" y1="498" x2="848" y2="498" stroke="#C9CFC4" stroke-dasharray="3 6" opacity=".7"/>
+<text x="32" y="515" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="start" opacity="1"># 给别人补的</text>
+<text x="32" y="549" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="15" font-weight="700" fill="#2B2F36" text-anchor="start" opacity="1">claude-desktop-zh</text>
+<text x="848" y="549" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="end" opacity="1">JavaScript</text>
+<text x="32" y="568" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="700" fill="#2B2F36" text-anchor="start" opacity="1">4 个提交已合并，1 个 PR 待审</text>
+<text x="32" y="586" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="start" opacity="1">让原版 Claude Desktop 的第三方模式显示官方中文界面。我修的是 magpie</text>
+<text x="32" y="603" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="start" opacity="1">运行时监听器：启动策略、调用超时、挂掉后自动重启和指数退避。</text>
+<text x="32" y="656" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="15" font-weight="700" fill="#2B2F36" text-anchor="start" opacity="1">magpie-dumate-plus</text>
+<text x="848" y="656" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="end" opacity="1">JavaScript</text>
+<text x="32" y="675" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="700" fill="#2B2F36" text-anchor="start" opacity="1">2 个修复被采纳，保留共同署名</text>
+<text x="32" y="693" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="start" opacity="1">百度搭子 DuMate 的 magpie 供应商插件。我修了两处：推理文本 &lt;think&gt; 混进正文；已用完的积分池被显示成未来分期。</text>
+<text x="32" y="746" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="15" font-weight="700" fill="#2B2F36" text-anchor="start" opacity="1">DisplayMaster</text>
+<text x="848" y="746" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="end" opacity="1">C++</text>
+<text x="32" y="765" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="700" fill="#2B2F36" text-anchor="start" opacity="1">汉化 PR 待审</text>
+<text x="32" y="783" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="start" opacity="1">把安卓平板或手机当 Windows 副屏用。我做了 PC 端和安卓端的简体中文本地化。</text>
+<text x="32" y="836" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="15" font-weight="700" fill="#2B2F36" text-anchor="start" opacity="1">magpie-marvis</text>
+<text x="848" y="836" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="end" opacity="1">JavaScript</text>
+<text x="32" y="855" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="700" fill="#2B2F36" text-anchor="start" opacity="1">1 个 PR 已合并</text>
+<text x="32" y="873" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="start" opacity="1">腾讯 Marvis 的 magpie 供应商插件。修了中文界面下开关标签换行、压住「模型」那一行的问题。</text>
+<text x="32" y="926" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="15" font-weight="700" fill="#2B2F36" text-anchor="start" opacity="1">dsh-claude-style</text>
+<text x="848" y="926" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="end" opacity="1">TypeScript</text>
+<text x="32" y="945" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="700" fill="#2B2F36" text-anchor="start" opacity="1">1 个 PR 已合并</text>
+<text x="32" y="963" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="start" opacity="1">给 DeepSeek Harness 做的 Claude Code 桌面主题。我把推理等级滑杆改成按档位强弱排列。</text>
+<line x1="32" y1="997" x2="848" y2="997" stroke="#C9CFC4" stroke-dasharray="3 6" opacity=".7"/>
+<text x="32" y="1014" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="start" opacity="1"># 正在补的</text>
+<text x="32" y="1048" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="15" font-weight="700" fill="#2B2F36" text-anchor="start" opacity="1">dia-bridge</text>
+<text x="848" y="1048" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="end" opacity="1">JavaScript</text>
+<text x="32" y="1067" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="700" fill="#2B2F36" text-anchor="start" opacity="1">PR 待审</text>
+<text x="32" y="1085" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="start" opacity="1">把 Dia 里的 Claude 模型接进 magpie。我加了 DIA_DISABLE_NATIVE_TOOLS 开关，可以关掉原生工具声明。</text>
+<text x="32" y="1138" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="15" font-weight="700" fill="#2B2F36" text-anchor="start" opacity="1">bilibili-fav-organizer</text>
+<text x="848" y="1138" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="end" opacity="1">Python</text>
+<text x="32" y="1157" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="700" fill="#2B2F36" text-anchor="start" opacity="1">PR 待审</text>
+<text x="32" y="1175" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="start" opacity="1">用 AI 给 B 站收藏夹分类。我把兜底分类做成可配置，让启发式规则不再绑死分类名。</text>
+<line x1="32" y1="1209" x2="848" y2="1209" stroke="#C9CFC4" stroke-dasharray="3 6" opacity=".7"/>
+<text x="32" y="1226" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="start" opacity="1"># 学习记录</text>
+<text x="32" y="1260" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="15" font-weight="700" fill="#2B2F36" text-anchor="start" opacity="1">JavaProjects</text>
+<text x="848" y="1260" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="end" opacity="1">Java</text>
+<text x="32" y="1279" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="700" fill="#2B2F36" text-anchor="start" opacity="1">学习仓库</text>
+<text x="32" y="1297" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="12" font-weight="400" fill="#686F78" text-anchor="start" opacity="1">自学 Java 时写的练习。</text>
+<line x1="32" y1="1334" x2="848" y2="1334" stroke="#C9CFC4" stroke-dasharray="3 6" opacity=".7"/>
+<text x="32" y="1350" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="11" font-weight="400" fill="#686F78" text-anchor="start" opacity="1">由 data/projects.json 生成 · 11 个项目</text>
+<text x="848" y="1350" font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Microsoft YaHei','PingFang SC',monospace" font-size="11" font-weight="400" fill="#686F78" text-anchor="end" opacity="1">pawamamama.github.io</text>
+</svg>
