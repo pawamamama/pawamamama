@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="60" viewBox="0 0 900 60" role="img" aria-label="给别人补的 · 5 项">
+<title>给别人补的</title>
+<desc>gh search prs --author pawamamama</desc>
+<style>.bg{fill:#F7F8F2}.gp{fill:#DDEBD9}.sp{fill:#B9D6B3}.fr{stroke:#3A4A5C}.bf{fill:#3A4A5C}.bt{fill:#CFD6CC}.ink{fill:#2B2F36}.sf{fill:#686F78}.rd{fill:#C8323C}.rs{stroke:#C8323C}.bl{fill:#2A4FBF}.mk{fill:#F4F06A;opacity:0.85}.ln{stroke:#C9CFC4}.l2{stroke:#686F78}.f{animation:fade .5s ease both}.cur{animation:blink 1.2s step-end infinite}.led{animation:led .9s steps(2) infinite}.hl{transform-box:fill-box;transform-origin:0 50%;animation:sweep 4.2s cubic-bezier(.2,.7,.3,1) infinite both}.st{transform-box:fill-box;transform-origin:50% 50%;animation:stamp .36s cubic-bezier(.2,1.4,.4,1) both}.pk{stroke-dasharray:.05 1.2;stroke-dashoffset:.1;animation:pk 6s cubic-bezier(.6,0,.35,1) infinite}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes blink{0%{opacity:1}50%{opacity:0}}@keyframes led{0%{opacity:1}50%{opacity:.3}}@keyframes sweep{0%{transform:scaleX(0)}14%{transform:scaleX(1)}55%{transform:scaleX(1)}68%{transform:scaleX(0)}100%{transform:scaleX(0)}}@keyframes stamp{from{opacity:0;transform:scale(1.9)}to{opacity:.88;transform:scale(1)}}@keyframes pk{0%{stroke-dashoffset:.1}55%,100%{stroke-dashoffset:-1.1}}@media (prefers-reduced-motion: reduce){.f,.cur,.led,.hl,.st,.pk{animation:none !important}}</style>
+<rect class="gp" width="900" height="60" rx="10"/>
+<rect class="fr" width="900" height="60" rx="10" fill="none" stroke-width="1.5"/>
+<g class="f" style="animation-delay:0.05s">
+<text class="sf" x="32" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" text-anchor="start">pawamamama@desk:~$ </text>
+<text class="ink" x="174" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" text-anchor="start">gh search prs --author pawamamama</text>
+<text class="sf" x="868" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" text-anchor="end"> · 5 项</text>
+<text class="ink" x="820" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700" text-anchor="end">给别人补的</text>
+<path class="l2" d="M32 48H868" stroke-width="1" stroke-dasharray="3 6" opacity=".55"/>
+<path class="pk rs" pathLength="1" d="M32 48H868" stroke-width="1.6" stroke-linecap="round" style="animation-delay:1.40s"/>
+</g>
+</svg>
