@@ -45,6 +45,32 @@ node scripts/build.mjs
 
 本地工作区里如果存在 `../site/data`，还会同步一份给网站。GitHub 上的 Action 在 `data/` 或 `scripts/` 变更后会自动跑同样的命令并提交。
 
+## 动效
+
+两张终端卡片带 CSS 动画，全部写在 SVG 内部的 `<style>` 里：
+
+- 标题栏光标闪烁（`.cur`）
+- 每个项目块逐行淡入（`.f`，按顺序错开 0.1 秒）
+- 荧光笔从左往右扫过项目名（`.hl`）
+
+约束和已知限制：
+
+- GitHub 把 SVG 当图片渲染（`<img>` 上下文），**脚本不执行、外部资源不加载**。所以动效只能用 CSS `@keyframes`，不能用 JavaScript。
+- 不能用外部字体。等宽字体用系统字体栈 `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`，中文会回落到系统默认字体。
+- 用户开启“减少动态效果”时会全部停掉（`prefers-reduced-motion`）。
+- 光标位置和荧光笔宽度靠估算文本宽度得到，偏几个像素不影响观感。
+
+## 贡献蛇
+
+README 里在终端卡片下方引用贡献蛇热力图，亮/暗两版用 `<picture>` 切换：
+
+- `assets/snake.svg`（亮色，蛇是红色 `#C8323C`）
+- `assets/snake-dark.svg`（暗色，蛇是荧光黄 `#F4F06A`）
+
+这两份文件**不由 `build.mjs` 生成**，由 `.github/workflows/snake.yml` 每天凌晨跑一次生成并提交。`build.mjs` 只在 README 里写相对路径引用，不碰这两个文件。
+
+改了蛇的配色要同步改 `snake.yml` 里的 `color_snake` / `color_dots`，否则 Action 跑完会把手工改的配色覆盖掉。
+
 ## 验证
 
 ```bash
@@ -53,6 +79,8 @@ git diff --stat
 ```
 
 README 里每个项目都应该有链接、身份和一句说明；SVG 里不应该出现 `&`、`<` 这类未转义字符。
+
+README 里引用的每个 `assets/*.svg` 相对路径在磁盘上都要真实存在，否则 GitHub 上会显示成裂图。蛇图要等 Action 跑过之后才会有文件；本地想预览可以临时生成一份放进 `assets/`，但要知道下次 Action 会覆盖。
 
 ## 不要做的事
 

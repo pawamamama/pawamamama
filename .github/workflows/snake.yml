@@ -1,0 +1,40 @@
+name: 生成贡献蛇
+
+on:
+  schedule:
+    # 每天凌晨跑一次，生成过去一年的贡献蛇动画
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snake
+  cancel-in-progress: true
+
+jobs:
+  snake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 生成亮色和暗色两版 SVG
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/snake.svg?color_snake=#C8323C&color_dots=#EBF1E8,#C4DDC0,#8FC489,#4E9E63,#2F7D43
+            assets/snake-dark.svg?palette=github-dark&color_snake=#F4F06A
+
+      - name: 有变化就提交
+        run: |
+          if [ -z "$(git status --porcelain assets)" ]; then
+            echo "没有变化"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/snake.svg assets/snake-dark.svg
+          git commit -m "chore: 更新贡献蛇动画"
+          git push

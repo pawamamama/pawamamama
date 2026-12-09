@@ -9,6 +9,11 @@
   <img src="assets/terminal-light.svg" alt="pawamamama 的项目终端卡片" width="880">
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg">
+  <img src="assets/snake.svg" alt="pawamamama 的贡献蛇热力图" width="880">
+</picture>
+
 [个人网站](https://pawamamama.github.io) · [GitHub](https://github.com/pawamamama)
 
 </div>
