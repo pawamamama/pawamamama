@@ -28,8 +28,13 @@
 - `upstream`：可选。自己的 fork 或深度重写版才写，会额外显示“上游”和“我的 PR”链接。
 - `role`：只能是 `data.roles` 里已有的 id：`maintainer`、`original`、`contributor`、`active`、`learning`。
 - `stat`：一句可核对的事实，比如“4 个提交已合并，1 个 PR 待审”。没合并的不要写“已合并”。
-- `status`：可选。只有停更项目写 `archived`，会显示成红色“已停更”。
-- `note`：可选。会以手写体显示在卡片旁边，一句就够。
+- `status`：可选。只有停更项目写 `archived`，会显示成红色“已停更”印章（`stat` 的文字）。
+- `note`：可选。手写体旁注。卡片里放在条目下方靠右，README 里是一行引用。
+
+`profile` 和 `roles` 里还有两个会被渲染的字段：
+
+- `profile.hero.before` / `profile.hero.after`：介绍区的 git diff 补丁行。`before` 是划掉的旧状态，`after` 是荧光黄底的新状态。
+- `roles[].command`：每个分组开头的命令行，卡片里显示成 `{login}@desk:~$ {command}`。
 
 ## 生成
 
@@ -50,15 +55,27 @@ node scripts/build.mjs
 两张终端卡片带 CSS 动画，全部写在 SVG 内部的 `<style>` 里：
 
 - 标题栏光标闪烁（`.cur`）
-- 每个项目块逐行淡入（`.f`，按顺序错开 0.1 秒）
-- 荧光笔从左往右扫过项目名（`.hl`）
+- 介绍区和每个项目块逐行淡入（`.f`，介绍区先打完，项目再按 0.1 秒错开）
+- 荧光笔从左往右扫过项目名、补丁新增行（`.hl`）
+- 红色划线扫过补丁删除行（`.hl`，红色 2.5px 细条）
+- “已停更”印章盖下去（`.st`）
 
 约束和已知限制：
 
 - GitHub 把 SVG 当图片渲染（`<img>` 上下文），**脚本不执行、外部资源不加载**。所以动效只能用 CSS `@keyframes`，不能用 JavaScript。
 - 不能用外部字体。等宽字体用系统字体栈 `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`，中文会回落到系统默认字体。
+- 手写批注用系统楷体栈 `Kaiti SC, KaiTi, STKaiti, serif`，访客机器上效果会不同。
 - 用户开启“减少动态效果”时会全部停掉（`prefers-reduced-motion`）。
-- 光标位置和荧光笔宽度靠估算文本宽度得到，偏几个像素不影响观感。
+- 光标位置、荧光笔宽度和印章宽度靠估算文本宽度得到，偏几个像素不影响观感。
+
+## 卡片与网站的对应关系
+
+卡片内容跟网站 `site/main.js` 的 `heroPage` / `rolePage` / `hunk` 一一对应。网站有右侧栏放批注，SVG 卡片没有，所以两处位置不同：
+
+- `profile.intro`：网站在名字右侧，卡片放在名字下面（蓝色楷体）。
+- `projects[].note`：网站在条目右侧，卡片放在条目下方靠右（红色楷体），带一个手画箭头。
+
+改 `scripts/build.mjs` 时保持这张对应表，别让两边内容再次分叉。
 
 ## 贡献蛇
 
