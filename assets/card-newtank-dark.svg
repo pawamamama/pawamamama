@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="228" viewBox="0 0 880 228" role="img" aria-label="newTank 项目卡片">
+<title>newTank</title>
+<desc>第二次写坦克大战，这次把关卡、障碍物和动态效果都补全了。</desc>
+<style>
+.f{animation:fade .5s ease both}
+.cur{animation:blink 1.2s step-end infinite}
+.led{animation:led .9s steps(2) infinite}
+/* 荧光笔循环：扫开 → 停一会儿 → 退回 → 再扫；不是播完就冻住的静态色块 */
+.hl{transform-box:fill-box;transform-origin:0 50%;animation:sweep 4.2s cubic-bezier(.2,.7,.3,1) infinite both}
+.st{transform-box:fill-box;transform-origin:50% 50%;animation:stamp .36s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes blink{0%{opacity:1}50%{opacity:0}}
+@keyframes led{0%{opacity:1}50%{opacity:.3}}
+@keyframes sweep{0%{transform:scaleX(0)}14%{transform:scaleX(1)}55%{transform:scaleX(1)}68%{transform:scaleX(0)}100%{transform:scaleX(0)}}
+@keyframes stamp{from{opacity:0;transform:scale(1.9)}to{opacity:.88;transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.f,.cur,.led,.hl,.st{animation:none !important}}
+</style>
+<defs>
+<pattern id="p-newtank-dark" width="880" height="112" patternUnits="userSpaceOnUse">
+<rect width="880" height="112" fill="#1E242B"/>
+<rect width="880" height="56" fill="#232B33"/>
+</pattern>
+<clipPath id="c-newtank-dark"><rect width="880" height="228" rx="14"/></clipPath>
+</defs>
+<rect width="880" height="228" rx="14" fill="url(#p-newtank-dark)"/>
+<g clip-path="url(#c-newtank-dark)">
+<rect x="1" y="1" width="878" height="47" fill="#273038"/>
+<line x1="0" y1="48" x2="880" y2="48" stroke="#11161B" stroke-width="1.5"/>
+</g>
+<rect width="880" height="228" rx="14" fill="none" stroke="#11161B" stroke-width="2"/>
+<circle class="led" cx="37" cy="24" r="4.5" fill="#F0A63A"/>
+<text x="52" y="28" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#9AA3A0">pawamamama@desk — ~/projects</text>
+<rect class="cur" x="240" y="17" width="7" height="13" fill="#E8E6DC"/>
+<text x="848" y="28" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#9AA3A0" text-anchor="end">正在打印 · 4/12 张</text>
+<g class="f" style="animation-delay:0.05s"><rect class="hl" x="28" y="94" width="71" height="19" rx="2" fill="#F4F06A" opacity="0.3" style="animation-delay:0.30s"/><text x="32" y="108" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#E8E6DC" text-anchor="start" opacity="1">newTank</text><text x="848" y="108" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#9AA3A0" text-anchor="end" opacity="1">Java</text><text x="32" y="127" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#E8E6DC" text-anchor="start" opacity="1">Java 8</text><text x="32" y="145" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#9AA3A0" text-anchor="start" opacity="1">第二次写坦克大战，这次把关卡、障碍物和动态效果都补全了。</text><text x="32" y="178" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#8FB0FF" text-anchor="start" opacity="1">github.com/pawamamama/newTank</text><g transform="rotate(-2.5 848 198)"><path d="M44 12 C 32 2, 18 2, 4 9 M4 9 L 11 3 M4 9 L 12 13" transform="translate(613 185) scale(.8)" fill="none" stroke="#FF7A85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="848" y="198" font-family="Kaiti SC, KaiTi, STKaiti, serif" font-size="15" fill="#FF7A85" text-anchor="end">第一次没写完，第二次写完了</text></g></g>
+</svg>

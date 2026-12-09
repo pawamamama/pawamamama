@@ -24,12 +24,12 @@
 
 字段说明：
 
-- `repo`：卡片和 README 主链接。自己维护的仓库写自己；只是贡献者就写上游，不要写自己的 fork。
+- `repo`：卡片里项目名对应的仓库地址（README 已不再输出项目条目）。自己维护的仓库写自己；只是贡献者就写上游，不要写自己的 fork。
 - `upstream`：可选。自己的 fork 或深度重写版才写，会额外显示“上游”和“我的 PR”链接。
 - `role`：只能是 `data.roles` 里已有的 id：`maintainer`、`original`、`contributor`、`active`、`learning`。
 - `stat`：一句可核对的事实，比如“4 个提交已合并，1 个 PR 待审”。没合并的不要写“已合并”。
 - `status`：可选。只有停更项目写 `archived`，会显示成红色“已停更”印章（`stat` 的文字）。
-- `note`：可选。手写体旁注。卡片里放在条目下方靠右，README 里是一行引用。
+- `note`：可选。手写体旁注。卡片里放在条目下方靠右。
 
 `profile` 和 `roles` 里还有两个会被渲染的字段：
 
@@ -44,29 +44,60 @@ node scripts/build.mjs
 
 会重写：
 
-- `README.md`
-- `assets/terminal-light.svg`
-- `assets/terminal-dark.svg`
+- `README.md`（只有名字、自我介绍、蛇图、12 张卡片、链接行和生成说明）
+- `assets/card-hero-light.svg` / `assets/card-hero-dark.svg`（介绍卡，不包链接）
+- `assets/card-{项目名}-light.svg` / `assets/card-{项目名}-dark.svg`（每个项目一张，共 11 张，README 里用 `<a>` 包住）
 
-本地工作区里如果存在 `../site/data`，还会同步一份给网站。GitHub 上的 Action 在 `data/` 或 `scripts/` 变更后会自动跑同样的命令并提交。
+文件名规则：项目名转成只含小写字母、数字和连字符（`DisplayMaster` → `displaymaster`，`newTank` → `newtank`）。转完撞车时自动补序号。
+
+生成前脚本会先删掉 `assets/` 下所有 `card-*.svg` 和旧的 `terminal-*.svg`，避免改名后残留。`snake*.svg` 不在删除范围内。
+
+脚本默认**只改本仓库**，不再自动写 `../site/data/projects.json`；确实要同步网站时加环境变量：
+
+```bash
+SYNC_SITE=1 node scripts/build.mjs
+```
+
+GitHub 上的 Action 在 `data/` 或 `scripts/` 变更后会自动跑同样的命令并提交。
+
+## 为什么链接写在 README 而不是 SVG 里
+
+GitHub 把 SVG 当图片渲染（`<img>` 上下文），**SVG 内部的 `<a>` 点不了**。所以：
+
+- SVG 里**不要写 `<a href>`**，写了也点不了。
+- 链接只写在 README 的 HTML 层，整块写成一行：`<a href="https://github.com/{repo}"><picture>…</picture></a>`。
+- 介绍卡和蛇图不包 `<a>`。
 
 ## 动效
 
-两张终端卡片带 CSS 动画，全部写在 SVG 内部的 `<style>` 里：
+每张卡片都带 CSS 动画，全部写在 SVG 内部的 `<style>` 里：
 
 - 标题栏光标闪烁（`.cur`）
+- 打印机状态灯闪烁（`.led`，左上角橙色圆点）
 - 介绍区和每个项目块逐行淡入（`.f`，介绍区先打完，项目再按 0.1 秒错开）
-- 荧光笔从左往右扫过项目名、补丁新增行（`.hl`）
-- 红色划线扫过补丁删除行（`.hl`，红色 2.5px 细条）
-- “已停更”印章盖下去（`.st`）
+- 荧光笔扫过项目名、补丁新增行（`.hl`）：4.2 秒一轮循环，扫开 → 停 → 退回 → 再扫
+- 红色划线扫过补丁删除行（`.hl`，红色 2.5px 细条，同样循环）
+- “已停更”印章盖下去（`.st`，只播一次；只有 `status: archived` 的项目卡才有）
+
+每张卡是独立文档，动画各自从头播，所以延迟都从 0 起算。
 
 约束和已知限制：
 
 - GitHub 把 SVG 当图片渲染（`<img>` 上下文），**脚本不执行、外部资源不加载**。所以动效只能用 CSS `@keyframes`，不能用 JavaScript。
+- 鼠标跟随效果也做不到：`<img>` 上下文拿不到鼠标事件。网站上的荧光笔拖尾（`site/trail.js`）在卡片里没有对应物。
 - 不能用外部字体。等宽字体用系统字体栈 `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`，中文会回落到系统默认字体。
 - 手写批注用系统楷体栈 `Kaiti SC, KaiTi, STKaiti, serif`，访客机器上效果会不同。
 - 用户开启“减少动态效果”时会全部停掉（`prefers-reduced-motion`）。
 - 光标位置、荧光笔宽度和印章宽度靠估算文本宽度得到，偏几个像素不影响观感。
+
+## 卡片外观
+
+卡片照网站的打印纸画：
+
+- 顶部是打印机状态条（48px 高）：左边一个会闪的橙色 LED，中间是 `{login}@desk — ~/projects` 加光标，右边是状态文字 `正在打印 · {N}/12 张`。整条用 `clipPath` 跟着外框 `rx="14"` 裁切，边缘不会露出尖角。
+- 纸面是绿白相间的横条纹：每两行一换，行高 28px，用 `<pattern>`（`height=112`，绿条 56 + 白底 56）平铺。条纹在文字层下面，颜色比状态条淡一档（亮色 `#E6F0E3`，暗色 `#232B33`），不压文字。
+- 拆成多张后每张卡都自带状态条和横条纹，视觉上像同一卷打印纸上撕下来的。
+- 纸张孔洞（网站两侧的齿孔）**没有做**，用户明确说先不做。
 
 ## 卡片与网站的对应关系
 
@@ -79,7 +110,7 @@ node scripts/build.mjs
 
 ## 贡献蛇
 
-README 里在终端卡片下方引用贡献蛇热力图，亮/暗两版用 `<picture>` 切换：
+README 里在自我介绍下方、卡片**上方**引用贡献蛇热力图，亮/暗两版用 `<picture>` 切换：
 
 - `assets/snake.svg`（亮色，蛇是红色 `#C8323C`）
 - `assets/snake-dark.svg`（暗色，蛇是荧光黄 `#F4F06A`）
@@ -88,6 +119,21 @@ README 里在终端卡片下方引用贡献蛇热力图，亮/暗两版用 `<pic
 
 改了蛇的配色要同步改 `snake.yml` 里的 `color_snake` / `color_dots`，否则 Action 跑完会把手工改的配色覆盖掉。
 
+## README 结构
+
+README 只放五样东西，不重复卡片里的内容：
+
+1. 名字（`profile.login`）
+2. 自我介绍（`profile.intro`）
+3. 蛇图 `<picture>`（亮/暗，不包链接）
+4. 介绍卡 `<picture>`（亮/暗，不包链接）
+5. 11 张项目卡，每张用 `<a href="https://github.com/{repo}">` 包住 `<picture>`，按分组顺序排
+6. 个人网站 · GitHub 链接行
+
+最后是 `---` 和一句“本页由 `data/projects.json` 生成”的说明。
+
+**卡片是唯一的内容载体**：11 个项目的分组、说明、链接、手写批注都只在 SVG 卡片里，README 里不再有 `## 分组标题` 加项目条目的文字版列表（用户已明确要求删掉，内容和卡片完全重复）。所以改项目数据后要确认卡片里真的渲染出来了，README 本身看不出项目有没有丢。
+
 ## 验证
 
 ```bash
@@ -95,12 +141,18 @@ node scripts/build.mjs
 git diff --stat
 ```
 
-README 里每个项目都应该有链接、身份和一句说明；SVG 里不应该出现 `&`、`<` 这类未转义字符。
-
-README 里引用的每个 `assets/*.svg` 相对路径在磁盘上都要真实存在，否则 GitHub 上会显示成裂图。蛇图要等 Action 跑过之后才会有文件；本地想预览可以临时生成一份放进 `assets/`，但要知道下次 Action 会覆盖。
+- README 里蛇图的 `<picture>` 要在介绍卡之前。
+- README 里应该有 11 个 `<a href="https://github.com/…"><picture>`，介绍卡和蛇图不包 `<a>`。
+- SVG 里不应该出现 `&`、`<` 这类未转义字符；SVG 里不能有 `<script>`，也不该有 `<a href>`。
+- 每张卡都要有横条纹 `<pattern>`、LED、动画定义和 `prefers-reduced-motion`。
+- README 里引用的每个 `assets/*.svg` 相对路径在磁盘上都要真实存在，否则 GitHub 上会显示成裂图。蛇图要等 Action 跑过之后才会有文件；本地想预览可以临时生成一份放进 `assets/`，但要知道下次 Action 会覆盖。
+- 跑两次脚本，生成的文件内容应完全一致（脚本是幂等的）。
 
 ## 不要做的事
 
 - 不要手改 `README.md` 或 `assets/`，下次生成会覆盖。
+- 不要在 SVG 里写 `<a href>`，GitHub 的 `<img>` 上下文里点不了。
+- 不要让 `build.mjs` 删掉或覆盖 `assets/snake*.svg`，那两份由 snake Action 每天生成。
 - 不要把别人的项目写成“我写的”。
-- 不要删 `data.roles` 里的分组，除非同时改 `README` 的分组顺序需求。
+- 不要删 `data.roles` 里的分组，卡片里的分组顺序还要用。
+- 不要在 README 里把项目列表再写一遍文字版。
