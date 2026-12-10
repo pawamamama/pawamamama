@@ -149,12 +149,11 @@ for (const variant of ['light', 'dark']) {
     if (e.kind === 'poster') {
       card = P.posterCard({ variant, phase: y, total, sections: groups.length });
     } else if (e.kind === 'group') {
-      // 分组条是预印的：第 1 条 0.3s 出现，其余比该组第 1 张卡早 0.3s
-      card = P.groupCard({ role: e.role, phase: y, delay: e.first === 0 ? 0.3 : P.cardDelay(e.first) - 0.3 });
+      card = P.groupCard({ role: e.role, phase: y });
     } else if (e.kind === 'item') {
       card = P.itemCard({ p: e.p, index: e.index, lead: e.lead, variant, phase: y, count: countOf(e.p) });
     } else {
-      card = P.stubCard({ phase: y, delay: P.cardDelay(total - 1) + P.SWEEP - 0.3, summary, total, date: editionDate });
+      card = P.stubCard({ phase: y, summary, total, date: editionDate });
     }
     await writeFile(resolve(assetsDir, `${e.base}-${variant}.svg`), P.doc({ ...card, variant }), 'utf8');
     if (variant === 'light') checks.push({ base: e.base, y, h: card.h, ...card.chk });
@@ -167,20 +166,9 @@ for (const variant of ['light', 'dark']) {
 // 全部在同一个 <p> 里、每张带 align="left"：实测只有这种写法图缝是 0px。
 const snippet = `<p>${entries.map((e) => `<a href="${e.href}"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/${e.base}-dark.svg"><img src="assets/${e.base}-light.svg" width="100%" align="left" alt="${L.xml(e.alt)}"></picture></a>`).join('')}</p>`;
 
-const readme = [
-  `# ${L.LOGIN}`,
-  '',
-  L.data.profile.intro,
-  '',
-  snippet,
-  '',
-  `[个人网站](${L.data.profile.site}) · [GitHub](${L.data.profile.github})`,
-  '',
-  '---',
-  '',
-  '本页由 [`data/projects.json`](data/projects.json) 生成。改完数据运行 `node scripts/build.mjs`，GitHub 上的 Action 也会自动跑。',
-  '',
-].join('\n');
+// README 里只有这一个 <p>：标题、介绍、链接、生成说明都印在海报里了，
+// 上下再放文字会和「一张纸」的样子打架，而且会多出上下边距。
+const readme = `${snippet}\n`;
 await writeFile(resolve(root, 'README.md'), readme, 'utf8');
 
 // ---------- 给网站留一份生成副本（本地工作区才有） ----------
@@ -196,7 +184,8 @@ const bad = P.dotsOutsideStar();
 console.log(`star 来源：${starSource}；存根日期：${editionDate}`);
 console.log(`生成 ${files.length} 个 SVG；整张纸高 ${checks.at(-1).y + checks.at(-1).h}px`);
 console.log(`点阵星越界的点：${bad.length ? bad.join('、') : '无'}`);
-console.log(`时间轴：第 1 张卡 ${P.FIRST_CARD}s 开始，每张 ${P.CARD_STEP}s，最后一张 ${P.cardDelay(total - 1) + P.SWEEP}s 打完`);
+const paperH = checks.at(-1).y + checks.at(-1).h;
+console.log(`时间轴：打印头 ${P.FIRST_CARD}s 进纸，匀速 ${P.HEAD_SPEED}px/s，${(P.headAt(paperH)).toFixed(2)}s 打到纸底`);
 for (const c of checks.filter((x) => x.base.startsWith('item-'))) {
   const star = c.starLeft == null ? '无星' : `星标左沿 ${c.starLeft.toFixed(0)} / REL 右沿 ${c.relRight.toFixed(0)}`;
   console.log(`  ${c.base.padEnd(34)} h=${c.h} 说明 ${c.sumLines} 行 | ${star}${c.relDroppedLang ? ' | REL 去掉了语言' : ''}`);

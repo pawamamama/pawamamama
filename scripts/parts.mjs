@@ -31,14 +31,33 @@ export const STUB_H = 140;
 // 不用「今天」——否则每天的定时任务都会因为日期变了产生一次空提交
 export const EDITION_DATE = '2026-12-09';
 
-// ---------- 时间轴（SPEC 第二节） ----------
-// 打印头扫一张卡的时间 = 相邻两张卡的间隔：上一张的头刚好走出卡底（被视口裁掉），
-// 下一张的头就从卡顶进来。交界处没有停顿，也不会同时出现两条打印头。
-export const SWEEP = 1.0;
-export const FIRST_CARD = 0.8;
-export const CARD_STEP = SWEEP;
-export const BURST = 100;     // 星数 ≥ 100 的项目做「套色错位 + 数字滚一次 + 红笔圈」
-export const cardDelay = (index) => FIRST_CARD + index * CARD_STEP;
+// ---------- 时间轴 ----------
+// 打印头按整张纸匀速往下扫（px/秒），不是每张图固定时长：
+// 分组条 28px 一扫就过，项目卡 107px 慢一点，存根 140px 最慢——和真打印机一样。
+// 上一张的头走出卡底（被视口裁掉）的同一刻，下一张的头从卡顶进来，交界处没有停顿。
+export const HEAD_SPEED = 240;  // px/秒
+export const FIRST_CARD = 0.5;  // 第 1 条分组条的打印头进纸的时刻
+export const BURST = 100;       // 星数 ≥ 100 的项目做「套色错位 + 数字滚一次 + 红笔圈」
+export const sweepOf = (h) => h / HEAD_SPEED; // 一张高 h 的图，打印头扫完要几秒
+// 打印头扫到纸面 y 处的时刻。海报（0…POSTER_H）0 秒起完整可见，不参与打印。
+export const headAt = (y) => FIRST_CARD + (y - POSTER_H) / HEAD_SPEED;
+
+// 打印演出：遮罩白块静态盖满（内容全显示），动画把它先抬到图顶上方再往下揭开，
+// 打印头同时从图顶走到图底。分组条、项目卡、存根共用这一套，节奏才一致。
+// 不跑动画的环境（减少动态效果、导出 PDF、静态预览）直接看到成品，不是白纸。
+function printCss(h, delay, sweep) {
+  return [
+    `.p-rv{animation:p-rv ${sweep.toFixed(3)}s linear ${delay.toFixed(3)}s both}`,
+    `.p-hd{animation:p-hd ${sweep.toFixed(3)}s linear ${delay.toFixed(3)}s both}`,
+    // 白块从图顶上方 -(h+2) 移到 0：起点时整张图被遮住，终点时全部露出
+    `@keyframes p-rv{from{transform:translateY(${-(h + 2)}px)}to{transform:translateY(0)}}`,
+    // 终点是 h+4：打印头连针点（半径 2.2）整个走出图底被视口裁掉，不在底边留一排墨点
+    `@keyframes p-hd{0%{transform:translateY(0);opacity:0}1%{transform:translateY(${(h * 0.01).toFixed(2)}px);opacity:1}100%{transform:translateY(${h + 4}px);opacity:1}}`,
+  ].join('');
+}
+function printDefs(h) {
+  return `<defs><mask id="p-m" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${h}"><rect width="${W}" height="${h}" fill="#000"/><rect class="p-rv" x="0" y="0" width="${W}" height="${h + 2}" fill="#fff"/></mask></defs>`;
+}
 
 // ---------- 关系推导（不改 projects.json） ----------
 export function relation(p) {
@@ -247,8 +266,8 @@ export function itemCard({ p, index, lead, variant, phase, count }) {
   const r3 = r1 + ROW3;      // 说明第 2 行、NOTE
   const sumLines = L.wrapWidth(p.summary, MAIN_W - 4, SUM_SIZE);
   const h = Math.ceil(Math.max(r2 + (sumLines.length - 1) * SUM_LH, r3) + BOTTOM);
-  const delay = cardDelay(index);
-  const at = (y) => delay + SWEEP * Math.min(1, y / h); // 打印头扫到这一行的时刻
+  const delay = headAt(phase);            // 打印头从这张图顶进纸的时刻
+  const at = (y) => delay + sweepOf(y);  // 打印头扫到图内 y 处的时刻（匀速）
   const g = [];
 
   // 编号栏：自己的项目用蓝墨
@@ -309,9 +328,7 @@ export function itemCard({ p, index, lead, variant, phase, count }) {
 
   const content = archived ? `<g opacity="${variant === 'dark' ? 0.65 : 0.55}">${g.join('')}</g>` : g.join('');
   const body = [
-    // 遮罩白块静态就盖住整张卡（内容全显示）；动画把它先抬到卡顶上方，再往下揭开。
-    // 不跑动画的环境（减少动态效果、导出 PDF、静态预览）因此直接看到成品，不是白纸。
-    `<defs><mask id="p-m" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${h}"><rect width="${W}" height="${h}" fill="#000"/><rect class="p-rv" x="0" y="0" width="${W}" height="${h + 2}" fill="#fff"/></mask></defs>`,
+    printDefs(h),
     `<rect class="p-bg" width="${W}" height="${h}"/>`,
     pre,
     `<g mask="url(#p-m)">${content}</g>`,
@@ -320,18 +337,9 @@ export function itemCard({ p, index, lead, variant, phase, count }) {
     perfStrip(h, phase),
   ].join('\n');
 
-  const css = [
-    `.p-rv{animation:p-rv ${SWEEP}s linear ${delay.toFixed(3)}s both}`,
-    `.p-hd{animation:p-hd ${SWEEP}s linear ${delay.toFixed(3)}s both}`,
-    // 白块从卡顶上方 -(h+2) 移到 0：起点时整张卡被遮住，终点时全部露出
-    `@keyframes p-rv{from{transform:translateY(${-(h + 2)}px)}to{transform:translateY(0)}}`,
-    // 终点是 h+4：打印头连针点（半径 2.2）整个走出卡底被视口裁掉，不在卡底边留一排墨点
-    `@keyframes p-hd{0%{transform:translateY(0);opacity:0}1%{transform:translateY(${(h * 0.01).toFixed(2)}px);opacity:1}100%{transform:translateY(${h + 4}px);opacity:1}}`,
-  ].join('');
-
   return {
     h,
-    css,
+    css: printCss(h, delay, sweepOf(h)),
     body,
     label: `${num} ${p.name}：${p.summary}`,
     title: `${num} ${p.name}`,
@@ -347,19 +355,22 @@ export function itemCard({ p, index, lead, variant, phase, count }) {
 }
 
 // ---------- 分组标题 ----------
-export function groupCard({ role, phase, delay }) {
+// 和项目卡走同一套打印演出（遮罩 + 打印头），只是 28px 一扫就过。
+export function groupCard({ role, phase }) {
   const h = GROUP_H;
+  const delay = headAt(phase);
+  const content = `<rect class="p-gp" x="0" y="0" width="${W}" height="${h}"/>`
+    + L.text(PAD, h / 2 + 5, role.title, { size: 15, weight: 700, cls: 'p-ink' })
+    + L.text(RIGHT, h / 2 + 4, role.command, { size: 12, cls: 'p-sf', anchor: 'end' });
   const body = [
+    printDefs(h),
     `<rect class="p-bg" width="${W}" height="${h}"/>`,
-    `<g class="p-f" style="animation-delay:${delay.toFixed(3)}s">`
-      + `<rect class="p-gp" x="0" y="0" width="${W}" height="${h}"/>`
-      + L.text(PAD, h / 2 + 5, role.title, { size: 15, weight: 700, cls: 'p-ink' })
-      + L.text(RIGHT, h / 2 + 4, role.command, { size: 12, cls: 'p-sf', anchor: 'end' })
-      + '</g>',
+    `<g mask="url(#p-m)">${content}</g>`,
+    headSvg(delay),
     frame(h),
     perfStrip(h, phase),
   ].join('\n');
-  return { h, css: '', body, label: `${role.title} · ${role.command}`, title: role.title, desc: role.command };
+  return { h, css: printCss(h, delay, sweepOf(h)), body, label: `${role.title} · ${role.command}`, title: role.title, desc: role.command };
 }
 
 // ---------- 海报：0 秒起完整可见，不参与打印演出 ----------
@@ -452,8 +463,9 @@ export function posterCard({ variant, phase, total, sections }) {
 }
 
 // ---------- 存根 ----------
-export function stubCard({ phase, delay, summary, total, date = EDITION_DATE }) {
+export function stubCard({ phase, summary, total, date = EDITION_DATE }) {
   const h = STUB_H;
+  const delay = headAt(phase);
   const TEAR = 16;
   const g = [];
   g.push(`<rect class="p-stub" x="0" y="0" width="${W}" height="${h}"/>`);
@@ -488,11 +500,14 @@ export function stubCard({ phase, delay, summary, total, date = EDITION_DATE }) 
   ['p-ink', 'p-rd', 'p-bl', 'p-sf'].forEach((cls, i) => g.push(`<rect class="${cls}" x="${660 + i * 8}" y="112" width="6" height="6"/>`));
   g.push(L.text(RIGHT, 118, `RUN ${String(total).padStart(3, '0')} / SHEET 1/1`, { size: 8, cls: 'p-sf', anchor: 'end', ls: 0.5 }));
 
+  // 存根也走打印演出：打印头扫过，淡黄底、汇总、签名、套准标记才显出来
   const body = [
+    printDefs(h),
     `<rect class="p-bg" width="${W}" height="${h}"/>`,
-    `<g class="p-f" style="animation-delay:${delay.toFixed(3)}s">${g.join('')}</g>`,
+    `<g mask="url(#p-m)">${g.join('')}</g>`,
+    headSvg(delay),
     frame(h, { bottom: true }),
     perfStrip(h, phase),
   ].join('\n');
-  return { h, css: '', body, label: `存根 · ${summary}`, title: '存根', desc: summary };
+  return { h, css: printCss(h, delay, sweepOf(h)), body, label: `存根 · ${summary}`, title: '存根', desc: summary };
 }
