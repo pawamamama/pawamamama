@@ -15,17 +15,18 @@ const cachePath = resolve(assetsDir, 'stars-cache.json');
 const run = promisify(execFile);
 
 // ---------- star 取数：四级降级，任何一级失败都不能让生成失败 ----------
+// 一次 graphql 拿完星数和最近推送时间（排序要用），不额外多发请求
 async function viaGh(repos) {
   const fields = repos.map((r, i) => {
     const [owner, name] = r.split('/');
-    return `r${i}: repository(owner: ${JSON.stringify(owner)}, name: ${JSON.stringify(name)}) { stargazerCount }`;
+    return `r${i}: repository(owner: ${JSON.stringify(owner)}, name: ${JSON.stringify(name)}) { stargazerCount pushedAt }`;
   }).join('\n');
   const { stdout } = await run('gh', ['api', 'graphql', '-f', `query={${fields}}`], { timeout: 30000 });
   const j = JSON.parse(stdout);
   const out = {};
   repos.forEach((r, i) => {
     const n = j?.data?.[`r${i}`]?.stargazerCount;
-    if (Number.isInteger(n)) out[r.toLowerCase()] = n;
+    if (Number.isInteger(n)) out[r.toLowerCase()] = { stars: n, pushedAt: j?.data?.[`r${i}`]?.pushedAt ?? null };
   });
   if (!Object.keys(out).length) throw new Error('graphql 没返回任何星数');
   return out;
@@ -40,7 +41,7 @@ async function viaRest(repos) {
     });
     if (!res.ok) throw new Error(`REST ${res.status}`);
     const j = await res.json();
-    if (Number.isInteger(j.stargazers_count)) out[r.toLowerCase()] = j.stargazers_count;
+    if (Number.isInteger(j.stargazers_count)) out[r.toLowerCase()] = { stars: j.stargazers_count, pushedAt: j.pushed_at ?? null };
   }
   return out;
 }
@@ -69,27 +70,35 @@ async function loadStars(repos) {
     }
   }
   const now = `${new Date().toISOString().slice(0, 19)}Z`;
-  const stars = { ...cache.stars };
+  // 缓存里只留还在数据里的仓库，项目删掉后不留残条
+  const keep = new Set(repos.map((r) => r.toLowerCase()));
+  const stars = Object.fromEntries(Object.entries(cache.stars).filter(([k]) => keep.has(k)));
   if (fresh) {
     for (const [k, v] of Object.entries(fresh)) {
       const old = stars[k];
       // 只在计数变化时改时间戳，避免每天只改时间戳的空提交
-      if (!old || old.count !== v) stars[k] = { count: v, updatedAt: now };
+      if (!old || old.count !== v.stars) stars[k] = { count: v.stars, updatedAt: now };
     }
   }
   const next = { version: 1, stars };
   if (JSON.stringify(next) !== JSON.stringify(cache)) {
     await writeFile(cachePath, `${JSON.stringify(next, null, 2)}\n`, 'utf8');
   }
-  return { map: Object.fromEntries(Object.entries(stars).map(([k, v]) => [k, v.count])), source, stars };
+  // info 给排序用：星数取缓存（降级时也有），推送时间只有实时取到才有
+  const info = Object.fromEntries(Object.entries(stars).map(([k, v]) => [k, {
+    stars: v.count,
+    pushedAt: fresh?.[k]?.pushedAt ?? null,
+  }]));
+  return { map: Object.fromEntries(Object.entries(stars).map(([k, v]) => [k, v.count])), info, source, stars };
 }
 
 // ---------- 数据 ----------
-const list = L.projectList();
-const groups = L.grouped();
 const total = L.data.projects.length;
-const repos = [...new Set(list.map(({ p }) => p.repo))];
-const { map: starMap, source: starSource, stars: starRecords } = await loadStars(repos);
+const repos = [...new Set(L.data.projects.map((p) => p.repo))];
+const { map: starMap, info: repoInfo, source: starSource, stars: starRecords } = await loadStars(repos);
+// 组内排序：星数多的在前，0 星的按最近推送时间
+const groups = L.grouped().map((role) => ({ ...role, items: L.rankItems(role.items, repoInfo) }));
+const list = L.projectList(groups);
 // 没取到就是 null：不画星、不写 0（0 是「真的没人标」，null 是「不知道」）
 const countOf = (p) => {
   const v = starMap[p.repo.toLowerCase()];
@@ -103,15 +112,24 @@ const editionDate = Object.values(starRecords)
   .sort()
   .at(-1)?.slice(0, 10) ?? P.EDITION_DATE;
 
-// 存根汇总：只写能从数据算准的数，不写 PR 数（projects.json 里对不上）
-const summary = `${total} 项 · ${groups.length} 组 · ${L.data.projects.filter((p) => p.status === 'archived').length} 个已停更 · ${L.data.projects.filter((p) => p.role === 'contributor').length} 个给了别人`;
+// 存根汇总：只写能从数据算准的数，不写 PR 数（projects.json 里对不上）；计数为 0 的项不写
+const count = (fn) => L.data.projects.filter(fn).length;
+const summary = [
+  `${total} 项`,
+  `${groups.length} 组`,
+  count((p) => p.status === 'archived') && `${count((p) => p.status === 'archived')} 个已停更`,
+  count((p) => p.role === 'contributor') && `${count((p) => p.role === 'contributor')} 个给了别人`,
+].filter(Boolean).join(' · ');
 
 // ---------- 链接 ----------
-// 自己的项目链仓库；参与 / 正在补的链到「我在上游提的 PR」列表
+// 跳哪里由数据里的 pr 字段决定，不靠猜「这个 fork 是为了 PR 还是独立项目」：
+//   pr: 'merged' → 上游主项目（东西已经合进去了，看结果）
+//   pr: 'open'   → 我在上游提的 PR 列表（还没合，看 PR）
+//   没写 pr      → 我自己的仓库（自建 / 上游重写 / 学习）
 const itemHref = (p) => {
-  const rel = P.relation(p);
-  if (rel === '自建' || rel === '上游重写' || rel === '学习') return `https://github.com/${p.repo}`;
-  return `https://github.com/${p.upstream ?? p.repo}/pulls?q=is%3Apr+author%3A${L.LOGIN}`;
+  if (p.pr === 'merged') return `https://github.com/${p.upstream ?? p.repo}`;
+  if (p.pr === 'open') return `https://github.com/${p.upstream ?? p.repo}/pulls?q=is%3Apr+author%3A${L.LOGIN}`;
+  return `https://github.com/${p.repo}`;
 };
 
 // ---------- 图的顺序：海报 → 每组（分组条 + 该组项目卡）→ 存根 ----------

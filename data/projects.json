@@ -11,11 +11,31 @@
     }
   },
   "roles": [
-    { "id": "maintainer", "title": "主力维护", "command": "git log --author=pawamamama --oneline | wc -l" },
-    { "id": "original", "title": "自己写的", "command": "ls ~/projects" },
-    { "id": "contributor", "title": "给别人补的", "command": "gh search prs --author pawamamama" },
-    { "id": "active", "title": "正在补的", "command": "gh pr list --state open" },
-    { "id": "learning", "title": "学习记录", "command": "ls ~/learning" }
+    {
+      "id": "maintainer",
+      "title": "主力维护",
+      "command": "git log --author=pawamamama --oneline | wc -l"
+    },
+    {
+      "id": "original",
+      "title": "自己写的",
+      "command": "ls ~/projects"
+    },
+    {
+      "id": "contributor",
+      "title": "给别人补的",
+      "command": "gh search prs --author pawamamama"
+    },
+    {
+      "id": "active",
+      "title": "正在补的",
+      "command": "gh pr list --state open"
+    },
+    {
+      "id": "learning",
+      "title": "学习记录",
+      "command": "ls ~/learning"
+    }
   ],
   "projects": [
     {
@@ -27,16 +47,6 @@
       "stat": "+460 个提交，1 个修复合入上游",
       "summary": "给 JetBrains 系 IDE 加上 Neovide 那种拖尾光标。借了上游的动画引擎，其余重写：完整设置面板、3 个动画预设、自定义预设，支持 2024.2 到 2026.2+。",
       "note": "手感从不可用改到能天天用"
-    },
-    {
-      "name": "dsh-webin",
-      "repo": "pawamamama/dsh-webin",
-      "role": "original",
-      "lang": "JavaScript",
-      "status": "archived",
-      "stat": "已停更",
-      "summary": "非官方 DSH 插件：用 DSH 自带的 Chromium 去开 DeepSeek、Qwen 等网页版 AI，真登录、真打字、真发送，回复从网页自己的 SSE 流里截下来，还支持工具调用。",
-      "note": "烂尾了，但那阵子天天在用"
     },
     {
       "name": "newTank",
@@ -51,6 +61,7 @@
       "name": "claude-desktop-zh",
       "repo": "polang233/claude-desktop-zh",
       "role": "contributor",
+      "pr": "open",
       "lang": "JavaScript",
       "stat": "4 个提交已合并，1 个 PR 待审",
       "summary": "让原版 Claude Desktop 的第三方模式显示官方中文界面。我修的是 magpie 运行时监听器：启动策略、调用超时、挂掉后自动重启和指数退避。",
@@ -60,6 +71,7 @@
       "name": "magpie-dumate-plus",
       "repo": "MYCF711/magpie-dumate-plus",
       "role": "contributor",
+      "pr": "open",
       "lang": "JavaScript",
       "stat": "2 个修复被采纳，保留共同署名",
       "summary": "百度搭子 DuMate 的 magpie 供应商插件。我修了两处：推理文本 <think> 混进正文；已用完的积分池被显示成未来分期。"
@@ -68,6 +80,7 @@
       "name": "DisplayMaster",
       "repo": "Tidesx3/DisplayMaster",
       "role": "contributor",
+      "pr": "open",
       "lang": "C++",
       "stat": "汉化 PR 待审",
       "summary": "把安卓平板或手机当 Windows 副屏用。我做了 PC 端和安卓端的简体中文本地化。",
@@ -77,6 +90,7 @@
       "name": "magpie-marvis",
       "repo": "MYCF711/magpie-marvis",
       "role": "contributor",
+      "pr": "merged",
       "lang": "JavaScript",
       "stat": "1 个 PR 已合并",
       "summary": "腾讯 Marvis 的 magpie 供应商插件。修了中文界面下开关标签换行、压住「模型」那一行的问题。"
@@ -85,6 +99,7 @@
       "name": "dsh-claude-style",
       "repo": "Nwflower/dsh-claude-style",
       "role": "contributor",
+      "pr": "merged",
       "lang": "TypeScript",
       "stat": "1 个 PR 已合并",
       "summary": "给 DeepSeek Harness 做的 Claude Code 桌面主题。我把推理等级滑杆改成按档位强弱排列。"
@@ -93,6 +108,7 @@
       "name": "dia-bridge",
       "repo": "DaBinBinah/dia-bridge",
       "role": "active",
+      "pr": "open",
       "lang": "JavaScript",
       "stat": "PR 待审",
       "summary": "把 Dia 里的 Claude 模型接进 magpie。我加了 DIA_DISABLE_NATIVE_TOOLS 开关，可以关掉原生工具声明。"
@@ -101,6 +117,7 @@
       "name": "bilibili-fav-organizer",
       "repo": "yang1604454533-netizen/bilibili-fav-organizer",
       "role": "active",
+      "pr": "open",
       "lang": "Python",
       "stat": "PR 待审",
       "summary": "用 AI 给 B 站收藏夹分类。我把兜底分类做成可配置，让启发式规则不再绑死分类名。"

@@ -96,12 +96,27 @@ export function slug(name) {
   return s || 'project';
 }
 
+// 分组内排序：星数多的在前；星数相同的（主要是 0 星）按最近推送时间，新的在前。
+// info: { 'owner/repo'（小写）: { stars, pushedAt } }。取不到的字段不参与比较，
+// 排序是稳定的，所以信息全缺时保持数据里的原顺序。
+export function rankItems(items, info = {}) {
+  const of = (p) => info[p.repo.toLowerCase()] ?? {};
+  return [...items].sort((a, b) => {
+    const A = of(a);
+    const B = of(b);
+    const byStars = (B.stars ?? 0) - (A.stars ?? 0);
+    if (byStars) return byStars;
+    return String(B.pushedAt ?? '').localeCompare(String(A.pushedAt ?? ''));
+  });
+}
+
 // 按分组顺序摊平所有项目，撞名的补序号。返回 [{ slug, p, role, index }]
-export function projectList() {
+// groups 传进来就用传进来的顺序（build.mjs 排好序再传），不传就按数据原顺序。
+export function projectList(groups = grouped()) {
   const used = new Set();
   const list = [];
   let index = 0;
-  for (const role of grouped()) {
+  for (const role of groups) {
     for (const p of role.items) {
       const base = slug(p.name);
       let s = base;
