@@ -31,6 +31,9 @@ jobs:
 
       - name: 从 data/projects.json 生成
         run: node scripts/build.mjs
+        env:
+          # gh 命令要用这个凭证才能查 GraphQL；不给的话取星数第一步必然失败，只剩匿名 REST 和缓存兜底
+          GH_TOKEN: ${{ github.token }}
 
       - name: 有变化就提交
         run: |

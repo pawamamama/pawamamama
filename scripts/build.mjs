@@ -92,6 +92,28 @@ async function loadStars(repos) {
   return { map: Object.fromEntries(Object.entries(stars).map(([k, v]) => [k, v.count])), info, source, stars };
 }
 
+// ---------- 数据校验 ----------
+// 在取数、生成之前先查一遍。role 拼错的项目会被 grouped() 静默丢掉，生成照样成功、
+// 存根却还把它算进「N 项」——所以这里直接停下，把出问题的项目逐条列出来。
+function validateProjects() {
+  const roleIds = new Set(L.data.roles.map((r) => r.id));
+  const errors = [];
+  L.data.projects.forEach((p, i) => {
+    const at = `第 ${i + 1} 项「${p.name ?? '(没有 name)'}」`;
+    if (!p.name) errors.push(`${at}：缺 name`);
+    if (typeof p.repo !== 'string' || !/^[^/\s]+\/[^/\s]+$/.test(p.repo)) errors.push(`${at}：repo 必须是 owner/name 形式，现在是 ${JSON.stringify(p.repo)}`);
+    if (!roleIds.has(p.role)) errors.push(`${at}：role「${p.role}」不在 roles 里（可选：${[...roleIds].join(' / ')}）`);
+    if (typeof p.summary !== 'string' || !p.summary.trim()) errors.push(`${at}：缺 summary`);
+    if (p.pr != null && p.pr !== 'merged' && p.pr !== 'open') errors.push(`${at}：pr 只能是 "merged" 或 "open"，现在是 ${JSON.stringify(p.pr)}`);
+  });
+  if (errors.length) {
+    console.error(`data/projects.json 有 ${errors.length} 处错误，没有生成任何文件：`);
+    for (const e of errors) console.error(`  - ${e}`);
+    process.exit(1);
+  }
+}
+validateProjects();
+
 // ---------- 数据 ----------
 const total = L.data.projects.length;
 const repos = [...new Set(L.data.projects.map((p) => p.repo))];
