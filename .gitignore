@@ -1,0 +1,6 @@
+# 本地预览页、截图、截图用的无头 Chrome 配置：只在本机看，不进仓库
+preview/
+shots/
+_chrome-profile*/
+node_modules/
+*.log

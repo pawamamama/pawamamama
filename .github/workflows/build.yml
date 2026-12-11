@@ -9,8 +9,8 @@ on:
       - '.github/workflows/build.yml'
   workflow_dispatch:
   schedule:
-    # 每天自动跑一次，防止手改数据后忘了生成
-    - cron: '17 3 * * *'
+    # 每 6 小时跑一次：刷新星数（生成结果幂等，星数没变就不会提交）
+    - cron: '17 */6 * * *'
 
 permissions:
   contents: write
@@ -27,11 +27,12 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: 从 data/projects.json 生成
-        run: node scripts/build.mjs
+        run: node scripts/full-a.mjs
         env:
+          SKIP_SHOT: '1'   # runner 上没有本机 Chrome，生成完就停，不截图
           # gh 命令要用这个凭证才能查 GraphQL；不给的话取星数第一步必然失败，只剩匿名 REST 和缓存兜底
           GH_TOKEN: ${{ github.token }}
 

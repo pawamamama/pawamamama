@@ -1,0 +1,3 @@
+# 仓库内统一 LF：Windows 本地重新生成时不会出现「只改换行符」的假 diff，和 Action（Linux）产物一致
+* text=auto eol=lf
+*.png binary

@@ -1,5 +1,5 @@
 {
-  "$schema-note": "唯一数据源。网站直接读它，个人页 README 由 profile/scripts/build.mjs 从它生成。字段说明见仓库根目录 AGENTS.md。",
+  "$schema-note": "profile-next 用的数据副本（2026-12-11 按 gh 实测重写）。现行版和网站仍读 profile/data/projects.json，替换旧版时再同步。",
   "profile": {
     "login": "pawamamama",
     "intro": "自学写代码，爱给好用的开源工具补最后一块：插件、汉化、修 bug。",
@@ -11,31 +11,11 @@
     }
   },
   "roles": [
-    {
-      "id": "maintainer",
-      "title": "主力维护",
-      "command": "git log --author=pawamamama --oneline | wc -l"
-    },
-    {
-      "id": "original",
-      "title": "自己写的",
-      "command": "ls ~/projects"
-    },
-    {
-      "id": "contributor",
-      "title": "给别人补的",
-      "command": "gh search prs --author pawamamama"
-    },
-    {
-      "id": "active",
-      "title": "正在补的",
-      "command": "gh pr list --state open"
-    },
-    {
-      "id": "learning",
-      "title": "学习记录",
-      "command": "ls ~/learning"
-    }
+    { "id": "maintainer", "title": "主力维护", "command": "git log --author=pawamamama --oneline | wc -l" },
+    { "id": "original", "title": "自己写的", "command": "ls ~/projects" },
+    { "id": "contributor", "title": "贡献给上游", "command": "gh search prs --author pawamamama --merged" },
+    { "id": "active", "title": "进行中", "command": "gh pr list --state open" },
+    { "id": "learning", "title": "学习记录", "command": "ls ~/learning" }
   ],
   "projects": [
     {
@@ -58,12 +38,30 @@
       "note": "第一次没写完，第二次写完了"
     },
     {
+      "name": "dsh-claude-style",
+      "repo": "Nwflower/dsh-claude-style",
+      "role": "contributor",
+      "pr": "merged",
+      "lang": "TypeScript",
+      "stat": "1 个 PR 已合并",
+      "summary": "给 DeepSeek Harness 做的 Claude Code 桌面主题。我把推理等级滑杆改成按档位强弱排列。"
+    },
+    {
+      "name": "magpie-marvis",
+      "repo": "MYCF711/magpie-marvis",
+      "role": "contributor",
+      "pr": "merged",
+      "lang": "JavaScript",
+      "stat": "1 个 PR 已合并",
+      "summary": "腾讯 Marvis 的 magpie 供应商插件。修了中文界面下开关标签换行、压住「模型」那一行的问题。"
+    },
+    {
       "name": "claude-desktop-zh",
       "repo": "polang233/claude-desktop-zh",
       "role": "contributor",
-      "pr": "open",
+      "pr": "merged",
       "lang": "JavaScript",
-      "stat": "4 个提交已合并，1 个 PR 待审",
+      "stat": "3 个 PR 已合并，1 个待审",
       "summary": "让原版 Claude Desktop 的第三方模式显示官方中文界面。我修的是 magpie 运行时监听器：启动策略、调用超时、挂掉后自动重启和指数退避。",
       "note": "让它挂了能自己爬起来"
     },
@@ -79,39 +77,12 @@
     {
       "name": "DisplayMaster",
       "repo": "Tidesx3/DisplayMaster",
-      "role": "contributor",
+      "role": "active",
       "pr": "open",
       "lang": "C++",
       "stat": "汉化 PR 待审",
       "summary": "把安卓平板或手机当 Windows 副屏用。我做了 PC 端和安卓端的简体中文本地化。",
       "note": "第一个中文版"
-    },
-    {
-      "name": "magpie-marvis",
-      "repo": "MYCF711/magpie-marvis",
-      "role": "contributor",
-      "pr": "merged",
-      "lang": "JavaScript",
-      "stat": "1 个 PR 已合并",
-      "summary": "腾讯 Marvis 的 magpie 供应商插件。修了中文界面下开关标签换行、压住「模型」那一行的问题。"
-    },
-    {
-      "name": "dsh-claude-style",
-      "repo": "Nwflower/dsh-claude-style",
-      "role": "contributor",
-      "pr": "merged",
-      "lang": "TypeScript",
-      "stat": "1 个 PR 已合并",
-      "summary": "给 DeepSeek Harness 做的 Claude Code 桌面主题。我把推理等级滑杆改成按档位强弱排列。"
-    },
-    {
-      "name": "dia-bridge",
-      "repo": "DaBinBinah/dia-bridge",
-      "role": "active",
-      "pr": "open",
-      "lang": "JavaScript",
-      "stat": "PR 待审",
-      "summary": "把 Dia 里的 Claude 模型接进 magpie。我加了 DIA_DISABLE_NATIVE_TOOLS 开关，可以关掉原生工具声明。"
     },
     {
       "name": "bilibili-fav-organizer",
