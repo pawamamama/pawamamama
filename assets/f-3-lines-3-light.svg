@@ -8,6 +8,6 @@
 <text class="p-ink" x="92" y="68" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="15" font-weight="600" text-anchor="start">DisplayMaster</text>
 <line class="p-ss" x1="219" x2="721.2" y1="64" y2="64" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0.01 6" opacity=".8"/>
 <g opacity="1"><g transform="rotate(-6 765.8 63)"><g filter="url(#p-gr)"><rect class="p-rds" x="731.2" y="52" width="69.2" height="22" rx="3" fill="none" stroke-width="1.6"/></g><text class="p-rd" x="765.8" y="68" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Microsoft YaHei", "PingFang SC", monospace' font-size="14" font-weight="700" text-anchor="middle">PR 待审</text></g></g>
-<path class="p-sf" d="M820.70 56.30L822.11 60.65L826.69 60.65L822.99 63.34L824.40 67.70L820.70 65.01L817.00 67.70L818.41 63.34L814.71 60.65L819.29 60.65Z"/><text class="p-sf" x="848" y="68" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="15" font-weight="400" text-anchor="end">12</text>
+<path class="p-sf" d="M820.70 56.30L822.11 60.65L826.69 60.65L822.99 63.34L824.40 67.70L820.70 65.01L817.00 67.70L818.41 63.34L814.71 60.65L819.29 60.65Z"/><text class="p-sf" x="848" y="68" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="15" font-weight="400" text-anchor="end">13</text>
 <text class="p-sf" x="92" y="90" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Microsoft YaHei", "PingFang SC", monospace' font-size="14" font-weight="400" text-anchor="start">C++ · 汉化 PR 待审</text>
 </svg>
