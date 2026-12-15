@@ -4,9 +4,10 @@ on:
   push:
     branches: [main]
     paths:
-      # 用否定模式：data 下以后新加的文件也能触发，但机器人自己提交的 prs.json 不触发（否则会自循环）
-      - 'data/**'
-      - '!data/prs.json'
+      # 逐个列出，别用 'data/**' + '!data/prs.json'：只要这次提交里含 prs.json，
+      # GitHub 会把整次 push 排除，连 build.yml / scripts 的改动都不触发（2026-12-15 实测）
+      - 'data/projects.json'
+      - 'data/layout.json'
       - 'scripts/**'
       - '.github/workflows/build.yml'
   workflow_dispatch:
