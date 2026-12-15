@@ -77,10 +77,10 @@
     {
       "name": "DisplayMaster",
       "repo": "Tidesx3/DisplayMaster",
-      "role": "active",
-      "pr": "open",
+      "role": "contributor",
+      "pr": "merged",
       "lang": "C++",
-      "stat": "汉化 PR 待审",
+      "stat": "1 个 PR 已合并",
       "summary": "把安卓平板或手机当 Windows 副屏用。我做了 PC 端和安卓端的简体中文本地化。",
       "note": "第一个中文版"
     },
