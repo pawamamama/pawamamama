@@ -58,6 +58,14 @@ node scripts/full-a.mjs               # 生成 + 本机 Chrome 截图量图缝�
 
 Action：`.github/workflows/build.yml` 在 `data/`、`scripts/` 变更时跑，每 6 小时也跑一次刷新星数。生成结果幂等，没变化就不提交。
 
+## PR 状态是自动的
+
+每次生成前，`scripts/prs.mjs` 用 `gh pr list` 逐仓库拉「我提的 PR」，把合并 / 待审数量写进 `data/prs.json`（派生文件，不用手改）。
+
+生成器读它覆盖 `role` 为 `contributor` / `active` 的项目的 `pr` 和**纯状态**文案（`PR 待审`、`N 个 PR 已合并`）；`+N 个提交` 和手写说明（如「2 个修复被采纳」）不动。自己的项目（`repo` 的 owner 是自己）不统计。
+
+所以 PR 合并后不用再手改 `projects.json`，最多等 6 小时（或手动跑 `workflow_dispatch`）。拉取失败会在 Actions 里打 `::warning::`，并沿用上一次的数据。
+
 注意：旧版 `build.mjs` 会顺手同步 `../site/data/projects.json`，新脚本不做这件事。网站线上读的是本仓库的 raw 数据，不受影响；只有本地预览网站时副本会过期，需要时手动复制。
 
 ## 图怎么拼成一张纸
