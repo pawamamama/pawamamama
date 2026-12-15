@@ -25,6 +25,30 @@ const L = 48, R = 848, NX = 92; // 内容左沿、右沿、明细名字列
 const data = readJson('data/projects.json'); // 2026-12-11 起用 profile-next 自己的数据副本（按 gh 实测重写）
 const layout = existsSync(at('data/layout.json')) ? readJson('data/layout.json') : {};
 const login = data.profile.login;
+// PR 状态以 data/prs.json 为准（scripts/prs.mjs 自动生成）：覆盖手写的 pr 和「纯状态」文案
+// （PR 待审 / N 个 PR 已合并），说明性的 stat（如「2 个修复被采纳」）保持手写不动
+const prsFile = existsSync(at('data/prs.json')) ? JSON.parse(readFileSync(at('data/prs.json'), 'utf8')) : null;
+const prsOf = (p) => prsFile?.repos?.[(p.upstream ?? p.repo).toLowerCase()] ?? null;
+const plainStat = (s) => /^(?:\d+\s*个\s*)?PR\s*(?:已合并|待审)(?:[，,]\s*\d+\s*个?\s*待审)?$/.test(String(s ?? '').trim());
+for (const p of data.projects) {
+  const r = prsOf(p);
+  if (!r) continue;
+  if (p.role === 'contributor' || p.role === 'active') {
+    // 只给「贡献给上游 / 进行中」的项目改 pr：主视觉和自建项目即使上游有 PR，链接也该指向自己的仓库
+    if (r.merged > 0) p.pr = 'merged';
+    else if (r.open > 0) p.pr = 'open';
+    else delete p.pr;
+    if (plainStat(p.stat)) {
+      const plain = /^PR\s*(?:已合并|待审)$/.test(String(p.stat).trim());
+      p.stat = r.merged && r.open ? `${r.merged} 个 PR 已合并，${r.open} 个待审`
+        : r.merged ? (plain ? 'PR 已合并' : `${r.merged} 个 PR 已合并`)
+          : r.open ? (plain ? 'PR 待审' : `${r.open} 个 PR 待审`) : '';
+    }
+  } else if (r.merged > 0) {
+    // 自己的项目：只把「N 个修复合入上游」的数字换成自动统计的，+N 个提交不动
+    p.stat = String(p.stat ?? '').replace(/(\d+)\s*个修复合入上游/, `${r.merged} 个修复合入上游`);
+  }
+}
 // 星数每次生成时实时取（四级降级，见 stars.mjs），主视觉的上游仓库也一起取
 const starRes = await loadStars([...new Set(data.projects.flatMap((p) => [p.repo, p.upstream].filter(Boolean)))], at('assets/stars-cache.json'));
 const stars = starRes.stars;
@@ -62,7 +86,8 @@ function mergedDate() {
     return '';
   }
 }
-const mDate = upMerged ? mergedDate() : '';
+// 合入日期优先用 prs.json 里的（和 PR 状态同一份来源），没有才去查 gh
+const mDate = upMerged ? (prsOf(hero)?.latestMergedAt ?? mergedDate()) : '';
 
 // ---------- 配色：纸、墨、深蓝抬头、黄 + 红；存根是黄的浅色版（暗色用抬头蓝的浅一档，不用绿和橄榄） ----------
 // 2026-12-11 第二版配色：照「黑墨 + 一种专色」的孔版印刷思路收紧。
@@ -434,7 +459,8 @@ function secD(items) {
     if (r - l >= 12) b.push(dotsL(l, r, y - 4)); else warnings.push(`明细行「${it.name}」名字太长，挤掉了引导点`);
     const j = it.no % ROT.length;
     b.push(`<g opacity="${JO[j]}">${miniStamp(statusX + JX[j], y + JY[j], status, merged ? 'solid' : it.p.pr === 'open' ? 'blue' : 'soft', ROT[j])}</g>`, starT(R, y, it.stars, 15));
-    const st = it.p.stat && !/^PR\s*(已合并|待审)$/.test(it.p.stat) ? it.p.stat : '';
+    // 纯状态文案（「PR 待审」「PR 已合并」）不重复写进小字，状态由印章承担；带数字的「3 个 PR 已合并，1 个待审」要保留
+    const st = it.p.stat && !/^PR\s*(?:已合并|待审)$/.test(it.p.stat) ? it.p.stat : '';
     const sub = [it.p.lang, st].filter(Boolean).join(' · ');
     if (sub) { y += 22; b.push(T(NX, y, clip(sub, R - NX, 14), { size: 14, cls: 'p-sf' })); }
     const H = ceil20(y + (i === items.length - 1 ? 30 : 10));
@@ -449,8 +475,13 @@ function secE(shown) {
   const n = shown.length;
   const m = new Set(shown.map((it) => it.role)).size;
   const k = shown.filter((it) => it.rel === '参与').length;
-  // 已合并 PR 按个数算：stat 里写了「N 个 PR 已合并」「N 个修复合入上游」就用 N，否则 pr=merged 算 1
-  const prN = (p) => { const mm = /(\d+)\s*个\s*(?:PR\s*已合并|修复合入上游)/.exec(p.stat ?? ''); return mm ? Number(mm[1]) : p.pr === 'merged' ? 1 : 0; };
+  // 已合并 PR 按个数算：prs.json 有记录就用自动统计的数，没有才退回 stat 里的「N 个 PR 已合并」或 pr=merged 算 1
+  const prN = (p) => {
+    const r = prsOf(p);
+    if (r) return r.merged;
+    const mm = /(\d+)\s*个\s*(?:PR\s*已合并|修复合入上游)/.exec(p.stat ?? '');
+    return mm ? Number(mm[1]) : p.pr === 'merged' ? 1 : 0;
+  };
   const j = shown.reduce((a, it) => a + prN(it.p), 0);
   let cut = `M0 0 H${W} V${H - 8}`;
   for (let x = W; x > 0; x -= 12) cut += ` L${x - 6} ${H - 1} L${x - 12} ${H - 8}`;

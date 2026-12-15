@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "repos": {
+    "mycf711/magpie-dumate-plus": {
+      "merged": 0,
+      "open": 1
+    },
+    "mycf711/magpie-marvis": {
+      "merged": 1,
+      "open": 0,
+      "latestMergedAt": "2026-11-17"
+    },
+    "nwflower/dsh-claude-style": {
+      "merged": 1,
+      "open": 0,
+      "latestMergedAt": "2026-10-14"
+    },
+    "polang233/claude-desktop-zh": {
+      "merged": 3,
+      "open": 1,
+      "latestMergedAt": "2026-12-06"
+    },
+    "tidesx3/displaymaster": {
+      "merged": 1,
+      "open": 0,
+      "latestMergedAt": "2026-12-12"
+    },
+    "yang1604454533-netizen/bilibili-fav-organizer": {
+      "merged": 0,
+      "open": 1
+    },
+    "yyyyolo7a79-sketch/neovim-cursor-for-jetbrains": {
+      "merged": 1,
+      "open": 0,
+      "latestMergedAt": "2026-10-22"
+    }
+  }
+}

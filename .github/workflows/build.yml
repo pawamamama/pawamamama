@@ -4,7 +4,9 @@ on:
   push:
     branches: [main]
     paths:
+      # 用否定模式：data 下以后新加的文件也能触发，但机器人自己提交的 prs.json 不触发（否则会自循环）
       - 'data/**'
+      - '!data/prs.json'
       - 'scripts/**'
       - '.github/workflows/build.yml'
   workflow_dispatch:
@@ -29,6 +31,12 @@ jobs:
         with:
           node-version: 22
 
+      # 先自动拉 PR 的合并 / 待审数量，合并后不用再手改 projects.json
+      - name: 拉取 PR 状态
+        run: node scripts/prs.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       - name: 从 data/projects.json 生成
         run: node scripts/full-a.mjs
         env:
@@ -45,5 +53,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md assets
-          git commit -m "chore: 从 data/projects.json 重新生成"
-          git push
+          [ -f data/prs.json ] && git add data/prs.json || true
+          git commit -m "chore: 重新生成个人页 [skip ci]"
+          # snake.yml 也在同一分支提交，push 可能撞上，重试三次
+          for i in 1 2 3; do
+            if git push; then exit 0; fi
+            echo "push 失败，pull --rebase 后重试（第 $i 次）"
+            git pull --rebase --autostash || exit 1
+            sleep 5
+          done
+          echo "::error::推送失败（重试 3 次）"
+          exit 1
